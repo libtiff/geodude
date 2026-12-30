@@ -1,0 +1,72 @@
+name: Update data and deploy GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # Every six hours, at 17 minutes past the hour (UTC).
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out site
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js (build runner only)
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Test public snapshot generation
+        run: node --test scripts/test-refresh.mjs
+
+      # Cache only previously published, filtered public snapshots. Never cache secrets.
+      - name: Restore recent public data
+        uses: actions/cache@v4
+        with:
+          path: .cache/public-data
+          key: public-data-v1-${{ hashFiles('js/projects.js', 'js/data.js', 'js/youtube-config.js', 'scripts/refresh-data.mjs') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            public-data-v1-${{ hashFiles('js/projects.js', 'js/data.js', 'js/youtube-config.js', 'scripts/refresh-data.mjs') }}-
+
+      - name: Refresh public snapshots
+        env:
+          GH_TOKEN: ${{ github.token }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: node scripts/refresh-data.mjs
+
+      - name: Assemble static site (no server files or secrets)
+        run: node scripts/build-site.mjs
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+          include-hidden-files: true
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

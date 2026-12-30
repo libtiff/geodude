@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>libtiff — Software and homebrew</title>
+<meta name="theme-color" content="#000000">
+<meta name="description" content="Developer profile: Windows apps, browser extensions, console homebrew, Android, Home Assistant, Synology, hacks and scripts.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="hero" id="top">
+  <header>
+    <a class="name" id="site-name" href="#top">libtiff</a>
+    <nav aria-label="Main">
+      <a href="#projects">Projects</a>
+      <a href="downloads.html">Downloads</a>
+      <a href="#videos">Videos</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="give" href="#support" data-track="support_click" data-placement="header" data-general-support>Support my work</a>
+  </header>
+
+  <div class="intro">
+    <section class="about hero-profile" id="about" aria-labelledby="about-name">
+      <div class="who">
+        <div id="avatar" aria-hidden="true">A</div>
+        <div>
+          <h1 id="about-name">Antony Geo</h1>
+          <p id="about-bio">Developer who turns coffee ☕ into code. Building, breaking, and learning every day.</p>
+        </div>
+      </div>
+      <div class="youtube-channel">
+        <div class="youtube-channel-identity">
+          <div class="youtube-avatar" id="yt-avatar"><svg viewBox="0 0 36 26" aria-hidden="true"><rect width="36" height="26" rx="8" fill="#ff4545"/><path d="M15 7v12l11-6z" fill="#fff"/></svg></div>
+          <div><div class="youtube-channel-label">YouTube channel</div><h3 id="yt-title">@bboyjcm</h3></div>
+        </div>
+        <div class="youtube-count">
+          <strong id="yt-count">—</strong><span>Subscribers</span>
+        </div>
+        <a class="youtube-subscribe" id="yt-subscribe" aria-label="Subscribe on YouTube" target="_blank" rel="noopener noreferrer" data-track="youtube_subscribe_click" data-project="youtube" data-placement="youtube" hidden><svg viewBox="0 0 36 26" aria-hidden="true"><rect width="36" height="26" rx="8" fill="currentColor"/><path d="M15 7v12l11-6z" fill="#ff4545"/></svg> Subscribe <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <div class="hero-cables">
+      <div class="rig" id="rig">
+        <svg id="cables" aria-hidden="true"></svg>
+        <div class="sockets">
+          <a href="#pc" data-plug="0">Windows</a>
+          <a href="#chrome" data-plug="1">Chrome</a>
+          <a href="#ps2" data-plug="2">PS2</a>
+          <a href="#psp" data-plug="3">PSP</a>
+          <a href="#android" data-plug="4">Android</a>
+        </div>
+      </div>
+      <p class="hint">Connect a cable to explore a platform. You can also tap its port.</p>
+    </div>
+
+    <section class="youtube-section" id="videos" aria-label="Project videos">
+      <span class="sr-only" id="yt-status" role="status">Checking project videos.</span>
+      <a id="yt-playlist-link" class="youtube-playlist-fallback" aria-label="Open project playlist on YouTube" title="Open project playlist on YouTube" target="_blank" rel="noopener noreferrer" hidden><svg viewBox="0 0 36 26" aria-hidden="true"><rect width="36" height="26" rx="8" fill="#ff4545"/><path d="M15 7v12l11-6z" fill="#fff"/></svg></a>
+      <div class="youtube-carousel" id="yt-carousel" hidden>
+        <button id="yt-prev" class="youtube-arrow youtube-prev" type="button" aria-label="Previous videos" aria-controls="yt-grid" hidden disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+        <div class="youtube-grid youtube-track" id="yt-grid" role="region" aria-label="Project video thumbnails" tabindex="-1"></div>
+        <button id="yt-next" class="youtube-arrow youtube-next" type="button" aria-label="Next videos" aria-controls="yt-grid" hidden disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+      </div>
+    </section>
+  </div>
+</div>
+
+<main>
+  <section class="projects" id="projects" data-type="pc">
+    <div class="section-heading"><h2>Projects</h2><a class="archive-link" href="downloads.html">All downloads <span aria-hidden="true">↗</span></a></div>
+    <div class="module">
+      <div id="types" role="tablist" aria-label="Project type"></div>
+      <div id="panel" role="tabpanel">
+        <div class="project-controls">
+          <p id="project-count" aria-live="polite"></p>
+          <label class="project-search">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
+            <input id="project-search" type="search" placeholder="Find a project" aria-label="Search projects in this category" autocomplete="off">
+          </label>
+        </div>
+        <div id="picker" role="group" aria-label="Choose a project"></div>
+      </div>
+    </div>
+    <dialog id="project-dialog" class="project-dialog" aria-labelledby="project-dialog-title">
+      <div class="project-dialog-head">
+        <div><p id="project-dialog-type"></p><h2 id="project-dialog-title">Project</h2></div>
+        <button id="project-close" type="button" aria-label="Close project" autofocus>×</button>
+      </div>
+      <div id="detail"></div>
+    </dialog>
+  </section>
+
+  <dialog id="yt-dialog" class="youtube-dialog" aria-labelledby="yt-dialog-title">
+    <div class="youtube-dialog-head"><h3 id="yt-dialog-title">Project video</h3><button id="yt-close" type="button" class="outline-button">Close ×</button></div>
+    <div class="youtube-player" id="yt-player"></div>
+    <a id="yt-watch" class="text-link" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+  </dialog>
+
+  <section class="support" id="support">
+    <div class="pitch">
+      <h2>Keep the projects charged.</h2>
+      <p>I build free software because I love solving difficult problems. Your support helps make time for research, hardware testing, fixes and future releases — while everything here stays free to download.</p>
+      <div id="support-context" class="support-context" hidden><span>Inspired by <strong id="support-project"></strong> · contributes to ongoing development</span><button type="button" id="support-general">Support all projects</button></div>
+      <div class="funding-goal" id="funding-goal" hidden>
+        <div class="funding-head"><div><span id="funding-period"></span><strong id="funding-total"></strong></div><b id="funding-percent"></b></div>
+        <progress id="funding-progress" max="100" value="0" aria-label="Monthly funding progress"></progress>
+        <p id="funding-updated"></p>
+      </div>
+      <div id="support-methods" role="group" aria-label="Support frequency" class="support-methods" hidden>
+        <button type="button" id="one-time" aria-pressed="true">One-time</button>
+        <button type="button" id="monthly" aria-pressed="false">Monthly</button>
+      </div>
+      <div id="one-time-panel" class="contribution">
+        <h3>Choose a contribution</h3>
+        <div class="amounts" role="group" aria-label="Choose an amount for PayPal" id="amounts"></div>
+        <div id="custom-wrap" class="custom-wrap" hidden><label for="custom-amount">Custom amount</label><div class="custom-value"><span id="currency"></span><input id="custom-amount" type="number" min="1" max="10000" step="0.01" inputmode="decimal" placeholder="Amount" aria-describedby="custom-error"></div><p id="custom-error" role="status"></p></div>
+        <div class="ways">
+          <a class="pay" id="paypal" href="https://paypal.me/antonygeo" target="_blank" rel="noopener noreferrer" data-track="provider_click" data-placement="paypal">PayPal</a>
+          <a class="pay coffee" id="coffee" href="https://buymeacoffee.com/libtiff" target="_blank" rel="noopener noreferrer" data-track="provider_click" data-placement="coffee">Buy me a coffee</a>
+        </div>
+        <p class="payment-note">The selected amount applies to PayPal. Choose your amount on Buy Me a Coffee instead, if you prefer.</p>
+      </div>
+      <div id="monthly-panel" class="monthly-panel" hidden><h3>Support the work every month</h3><p>Recurring contributions help me plan ongoing development. The software stays free for everyone.</p><a id="monthly-link" class="pay" target="_blank" rel="noopener noreferrer" data-track="provider_click" data-placement="monthly">Become a monthly supporter ↗</a></div>
+      <div class="support-secondary"><p>Not able to donate? Sharing a project or reporting a bug helps too.</p><button class="share-support" id="share-site" type="button">Share this site ↗</button><span id="share-site-status" role="status"></span></div>
+      <p class="thanks">Thank you for helping independent development continue. Donations are voluntary and never required to access a release.</p>
+    </div>
+    <div class="support-visual"><svg id="mug" viewBox="0 0 460 440" role="img" aria-label="A coffee mug being charged by a USB-C cable">
+      <defs>
+        <clipPath id="inside"><path d="M92 128h232v206q0 38-38 38H130q-38 0-38-38z"/></clipPath>
+        <linearGradient id="plug-metal"><stop offset="0" stop-color="#7d7d9c"/><stop offset=".35" stop-color="#fff"/><stop offset="1" stop-color="#8a8aa0"/></linearGradient>
+      </defs>
+      <g class="steam" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round"><path d="M152 88q-18-20 0-38t0-36"/><path d="M208 88q-18-20 0-38t0-36"/><path d="M264 88q-18-20 0-38t0-36"/></g>
+      <path d="M900 420C640 420 560 338 400 338" fill="none" stroke="#5c3ae0" stroke-width="20"/><path d="M900 420C640 420 560 338 400 338" fill="none" stroke="#8566ff" stroke-width="12"/>
+      <rect x="326" y="324" width="40" height="28" rx="5" fill="url(#plug-metal)"/><rect x="356" y="314" width="62" height="48" rx="12" fill="#8566ff"/><path d="M356 342h62v8q0 12-12 12h-38q-12 0-12-12z" fill="#5c3ae0"/><path d="M418 328l26 4v12l-26 4z" fill="#5c3ae0"/>
+      <ellipse cx="208" cy="402" rx="168" ry="16" fill="#dba400"/>
+      <path d="M330 176h30q50 0 50 56t-50 56h-30" fill="none" stroke="#0a0a0c" stroke-width="28"/>
+      <path d="M76 112h264v224q0 54-54 54H130q-54 0-54-54z" fill="#0a0a0c"/>
+      <path d="M92 128h232v206q0 38-38 38H130q-38 0-38-38z" fill="#fff"/>
+      <g clip-path="url(#inside)"><g id="level">
+        <path d="M-60 128q38-20 76 0t76 0 76 0 76 0 76 0 76 0v280H-60z" fill="#ff6a4d"/>
+      </g></g>
+      <path d="M226 176l-62 84h38l-14 66 64-88h-40z" fill="#0a0a0c"/>
+    </svg><p id="mug-preview" class="mug-preview" aria-live="polite">Contribution preview</p></div>
+  </section>
+
+</main>
+
+<footer id="contact">
+  <h2>Get in touch</h2>
+  <p>Found a bug, have an idea, or want to work on something together? Write to me.</p>
+  <ul id="email-list" hidden>
+    <li><a id="email" href="#contact"></a><button id="copy-email" type="button">Copy email</button></li>
+  </ul>
+  <ul id="contact-links"></ul>
+</footer>
+
+<script src="js/projects.js"></script>
+<script src="js/data.js"></script>
+<script src="js/analytics.js"></script>
+<script src="js/support.js"></script>
+<script src="js/main.js"></script>
+<script src="js/youtube-config.js"></script>
+<script src="js/youtube.js"></script>
+</body>
+</html>
