@@ -31,7 +31,7 @@ jobs:
           node-version: '22'
 
       - name: Test public snapshot generation
-        run: node --test scripts/test-refresh.mjs
+        run: node --test scripts/test-refresh.mjs scripts/test-retro.mjs
 
       # Cache only previously published, filtered public snapshots. Never cache secrets.
       - name: Restore recent public data

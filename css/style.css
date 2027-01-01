@@ -776,3 +776,10 @@ footer button { font: 700 16px var(--body); min-height: 44px; padding: 0 18px; m
   .projects #picker .project-card:hover, .project-card:hover .project-arrow { transform: none; }
   .project-dialog[open] { animation: none; }
 }
+
+/* Two editions. Keep the existing current layout untouched. */
+.edition-footer { margin-top: 30px; border-top: 1px solid var(--line); padding-top: 17px; }
+.edition-switch { display: inline-flex; align-items: center; flex-wrap: wrap; gap: .55em; color: var(--soft); font-size: 13px; font-weight: 500; }
+.edition-switch a { color: var(--text); text-underline-offset: 3px; }
+.edition-switch a:hover { color: var(--lilac); }
+.edition-fallback { margin: 12px var(--gutter); padding: 10px 15px; border: 1px solid var(--line); }

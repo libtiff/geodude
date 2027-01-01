@@ -1,0 +1,22 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<title>The null that wasn&#39;t null - libtiff</title>
+</head>
+<body bgcolor="#101014" text="#eeeeee" link="#7acfff" vlink="#c4b8ff" alink="#ffd34e">
+<p><b><font face="Arial, Helvetica" color="#ffffff">LIBTIFF</font></b> <font size="2" color="#b9b9c4">/ RETRO</font></p>
+<p><a href="index.html">Home</a> | <a href="downloads.html">Downloads</a> | <a href="../index.html?edition=current#hacks/The%20null%20that%20wasn%E2%80%99t%20null">Current edition</a></p>
+<hr>
+<h1>The null that wasn&#39;t null</h1>
+<p><a href="hacks.html">Hacks</a></p>
+<p><b>Write-up</b></p><p>QuickJS ran on the PS2, but some valid scripts failed because null was being read as an ordinary variable name.</p><h3>Notes</h3>
+<ul><li>QuickJS marks integer property names by setting the top bit, then relies on a signed cast to treat them as constants.</li>
+<li>On the PS2&#39;s R5900, the compiled comparison got the value 0x80000001 wrong. QuickJS then freed slot 1 of its name table, which is where null lives.</li>
+<li>Testing the tag bit directly fixed it.</li></ul>
+<p><a href="index.html#support">Support this work</a> | <a href="hacks.html">Back to projects</a></p>
+<hr>
+<p><font size="2" color="#b9b9c4">Retro edition - no scripts, fonts or images required.</font></p>
+<p><a href="index.html">Home</a> | <a href="../index.html?edition=current#hacks/The%20null%20that%20wasn%E2%80%99t%20null">Current edition</a></p>
+</body>
+</html>

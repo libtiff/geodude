@@ -39,7 +39,30 @@ node scripts/build-site.mjs
 python -m http.server 8000 --directory _site
 ```
 
-The generated `.cache/` and `_site/` folders are ignored by Git. Never run a server from a directory containing private files or keys. Run `node --test scripts/test-refresh.mjs` to test the refresh logic with simulated API responses; the workflow runs these tests before fetching live data.
+The generated `.cache/` and `_site/` folders are ignored by Git. Never run a server from a directory containing private files or keys. Run `node --test scripts/test-refresh.mjs scripts/test-retro.mjs` to test refresh and edition logic with simulated API responses; the workflow runs these tests before fetching live data.
+
+## Current and Retro editions
+
+The regular website stays at the root and is called **Current**. The second version is at **/retro/**. There are only two editions.
+
+- `js/edition.js` runs before the Current interface loads. It uses a small legacy-compatible script to recognize PS2/PSP/NetFront user agents and check the actual browser capabilities needed by Current. Unsupported browsers are redirected to Retro. The redirect preserves the selected platform and major content anchors.
+- The footer links let visitors manually choose either edition (the manual choice overrides automatic detection and is remembered when local storage is available). Because the Retro pages require no scripts, their Current link uses a query parameter to override detection. A direct visit to /retro/ is always permitted.
+- With JavaScript disabled, the Current pages attempt a standard no-script meta redirect and show a plain Retro link if that is not supported. Browsers that cannot establish GitHub Pages' HTTPS connection cannot reach either edition; use a compatible browser or a trusted local copy instead. Actual PS2 and vintage browser testing is still needed.
+- Retro uses legacy HTML 3.2-style markup, basic body colors, small text, ordinary links, and ASCII source with character entities. No CSS, JavaScript, images, third-party analytics, or fonts need to load. It has all nine project categories, individual pages, a download directory, recent changelogs, playlist links, subscriber count (when available), and donation links.
+- Actions generates fresh Retro pages automatically from the same public GitHub and YouTube snapshots on every deployment. The included `retro/` directory is a local-preview fallback containing only the manual projects; the workflow always regenerates it from available public data rather than copying the fallback. No sample projects or private repository data are added.
+- The Retro project pages abbreviate long descriptions and recent changelogs to keep page size down, and link to source/Current for complete details. Downloads point to existing published release files and manual files, not re-uploaded binaries. External GitHub/YouTube/payment sites may require a newer browser.
+
+### Updating an existing GitHub Pages site
+
+To preserve your configured projects, donation settings and YouTube configuration, copy only the changed deployment files into your existing repository:
+
+- `index.html`, `downloads.html`, `css/style.css`, `js/edition.js`
+- `scripts/build-retro.mjs`, `scripts/build-site.mjs`, `scripts/test-retro.mjs`
+- `.github/workflows/pages.yml`
+- `retro/` (local-preview pages; regenerated during deployment)
+- `README.md`
+
+Keep your current `js/projects.js`, `js/youtube-config.js`, local images, files, and repository secrets. If you've customized the HTML or CSS since the previous release, merge the relevant edition-switch and fallback markup rather than overwriting your customized design. Commit and push to `main`; no GitHub Pages settings changes are needed.
 
 ## What's in this version
 
